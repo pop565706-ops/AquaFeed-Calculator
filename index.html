@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#075e59"><meta name="description" content="AquaFeed 2.0 - quản lý khẩu phần và FCR cá tra.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<title>AquaFeed 2.0 · Cá tra</title>
+<style>
+:root{--bg:#f2f7f6;--card:#fff;--ink:#173331;--muted:#647875;--green:#087e73;--pale:#e1f4ef;--line:#dce9e6;--warn:#fff3df}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding-bottom:calc(22px + env(safe-area-inset-bottom))}
+header{background:linear-gradient(135deg,#075e59,#0c9482);color:#fff;padding:20px 17px 23px;border-radius:0 0 23px 23px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}.brand{font-size:21px;font-weight:850}.sub{font-size:12px;opacity:.85;margin-top:2px}
+main{max-width:760px;margin:auto;padding:14px}.tabs{display:flex;gap:7px;overflow:auto;padding:2px 0 13px;scrollbar-width:none}.tab{white-space:nowrap;border:0;border-radius:99px;padding:10px 13px;background:#e5efec;color:#46615d;font-weight:750}.tab.active{background:var(--green);color:#fff}
+.panel{display:none}.panel.active{display:block}.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:15px;margin-bottom:12px;box-shadow:0 7px 22px #16443d0c}
+h2{font-size:18px;margin:0 0 4px}h3{font-size:14px;margin:0 0 10px}.hint{font-size:12px;color:var(--muted);margin:0 0 13px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}.field label{font-size:12px;color:#526a66;font-weight:700}.field input,.field select{width:100%;min-width:0;border:1px solid #cdded9;border-radius:10px;background:#fbfdfc;padding:11px;color:var(--ink);font:inherit;outline:none}.field input:focus,.field select:focus{border-color:var(--green);box-shadow:0 0 0 3px #087e7318}
+button{border:0;border-radius:11px;background:var(--green);color:#fff;font-weight:750;padding:11px 14px;font-size:14px;cursor:pointer}button.secondary{background:var(--pale);color:var(--green)}button.danger{background:#fff0ed;color:#a43b2c}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.actions button{flex:1}
+.result{background:linear-gradient(135deg,#e2f5ef,#f3faf7);border:1px solid #c8e9df;border-radius:14px;padding:13px;margin-top:5px}.big{font-size:29px;font-weight:850;color:#087e73;letter-spacing:-.8px}.resultrow{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid #d4e9e2}.resultrow:last-child{border:0}.resultrow span{color:#526a66;font-size:13px}
+.notice{background:var(--warn);border:1px solid #f1dfbf;color:#745321;padding:10px 11px;border-radius:11px;font-size:12px;margin-top:11px}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.stat{background:#f3f9f7;padding:11px;border-radius:11px}.stat b{display:block;color:var(--green);font-size:20px}.stat span{font-size:11px;color:var(--muted)}
+.entry{border-top:1px solid var(--line);padding:11px 0}.entry:first-child{border-top:0}.entryhead{display:flex;justify-content:space-between;gap:8px;align-items:center}.entry p{font-size:12px;color:var(--muted);margin:4px 0 0}.empty{text-align:center;color:var(--muted);padding:20px 5px;font-size:13px}.pill{display:inline-block;background:#e7f4f0;color:#087e73;border-radius:99px;padding:3px 8px;font-size:11px;font-weight:750}
+footer{text-align:center;color:#82938f;font-size:11px;padding:12px}
+@media(max-width:400px){main{padding:11px}.card{padding:13px}.brand{font-size:19px}.grid{gap:7px}}
+</style></head>
+<body>
+<header><div class="top"><div><div class="brand">🐟 AquaFeed 2.0</div><div class="sub">Quản lý khẩu phần & FCR · Cá tra</div></div><span class="pill" style="background:#ffffff25;color:white">MVP 2.0</span></div></header>
+<main>
+<nav class="tabs">
+<button class="tab active" data-tab="ration">Khẩu phần</button>
+<button class="tab" data-tab="fcr">Tính FCR</button>
+<button class="tab" data-tab="logs">Nhật ký</button>
+</nav>
+
+<section id="ration" class="panel active">
+<div class="card">
+<h2>Ước tính khẩu phần cá tra</h2><p class="hint">Tính sinh khối và lượng thức ăn theo tỷ lệ cho ăn do người nuôi/kỹ thuật viên nhập.</p>
+<div class="field"><label for="pond">Tên ao</label><input id="pond" maxlength="40" placeholder="Ví dụ: Ao cá tra số 1"></div>
+<div class="grid">
+<div class="field"><label for="fishCount">Số cá hiện có (con)</label><input id="fishCount" type="number" min="0" step="1" value="100000"></div>
+<div class="field"><label for="avgWeight">Khối lượng TB (g/con)</label><input id="avgWeight" type="number" min="0" step=".1" value="100"></div>
+<div class="field"><label for="survival">Tỷ lệ sống ước tính (%)</label><input id="survival" type="number" min="0" max="100" step=".1" value="90"></div>
+<div class="field"><label for="feedRate">Tỷ lệ cho ăn (% sinh khối/ngày)</label><input id="feedRate" type="number" min="0" max="100" step=".01" placeholder="Nhập theo hướng dẫn kỹ thuật"></div>
+<div class="field"><label for="feedings">Số cữ/ngày</label><input id="feedings" type="number" min="1" max="10" step="1" value="2"></div>
+<div class="field"><label for="rationDate">Ngày ghi nhận</label><input id="rationDate" type="date"></div>
+</div>
+<div class="result" aria-live="polite"><small>Sinh khối ước tính</small><div class="big" id="biomass">— kg</div><div class="resultrow"><span>Lượng thức ăn dự tính/ngày</span><b id="daily">— kg</b></div><div class="resultrow"><span>Lượng mỗi cữ nếu chia đều</span><b id="perMeal">— kg</b></div><div class="resultrow"><span>Số cữ</span><b id="mealText">2 cữ/ngày</b></div></div>
+<div class="notice"><b>Lưu ý chuyên môn:</b> Không có một tỷ lệ cho ăn cố định phù hợp mọi đàn cá tra. Hãy nhập tỷ lệ đã được xác định theo cỡ cá, loại thức ăn, nhiệt độ, oxy hòa tan, sức ăn và quy trình của cơ sở. Kết quả chỉ là phép tính hỗ trợ.</div>
+<div class="actions"><button id="saveRation">Lưu khẩu phần ngày</button><button class="secondary" id="clearRation">Xóa dữ liệu nhập</button></div>
+</div>
+<div class="card"><h3>Ghi nhận từng cữ cho ăn</h3><p class="hint">Dùng để ghi lượng thực tế đã cho ăn, không chỉ lượng dự tính.</p>
+<div class="grid"><div class="field"><label for="mealName">Cữ</label><select id="mealName"><option>Sáng</option><option>Trưa</option><option>Chiều</option><option>Tối</option><option>Cữ bổ sung</option></select></div><div class="field"><label for="actualFeed">Thức ăn thực tế (kg)</label><input id="actualFeed" type="number" min="0" step=".01" placeholder="Ví dụ: 45"></div></div>
+<button id="saveMeal" style="width:100%">Lưu cữ ăn thực tế</button>
+</div>
+</section>
+
+<section id="fcr" class="panel">
+<div class="card">
+<h2>Tính FCR cho một chu kỳ</h2><p class="hint">Nhập dữ liệu cùng một ao và cùng khoảng thời gian theo dõi.</p>
+<div class="field"><label for="fcrPond">Tên ao</label><input id="fcrPond" placeholder="Tên ao / mã ao"></div>
+<div class="grid">
+<div class="field"><label for="totalFeed">Tổng thức ăn sử dụng (kg)</label><input id="totalFeed" type="number" min="0" step=".01" placeholder="0"></div>
+<div class="field"><label for="initialBio">Sinh khối đầu kỳ (kg)</label><input id="initialBio" type="number" min="0" step=".01" placeholder="0"></div>
+<div class="field"><label for="finalBio">Sinh khối cuối kỳ còn lại (kg)</label><input id="finalBio" type="number" min="0" step=".01" placeholder="0"></div>
+<div class="field"><label for="harvestBio">Khối lượng đã thu hoạch trong kỳ (kg)</label><input id="harvestBio" type="number" min="0" step=".01" value="0"></div>
+<div class="field"><label for="mortalityBio">Khối lượng cá chết loại bỏ (kg)</label><input id="mortalityBio" type="number" min="0" step=".01" value="0"></div>
+<div class="field"><label for="period">Khoảng thời gian</label><input id="period" placeholder="Ví dụ: 01/10–30/11"></div>
+</div>
+<div class="result"><small>FCR ước tính</small><div class="big" id="fcrValue">—</div><div class="resultrow"><span>Tăng sinh khối quy đổi</span><b id="gainValue">— kg</b></div><div class="resultrow"><span>Thức ăn / tăng sinh khối</span><b id="ratioValue">—</b></div></div>
+<div class="notice">Công thức cân bằng khối lượng: tăng sinh khối quy đổi = sinh khối cuối kỳ + khối lượng thu hoạch + khối lượng cá chết đã cân − sinh khối đầu kỳ. Nếu không cân cá chết, kết quả có thể sai lệch. Không cộng cá chết nếu đã nằm trong số liệu thu hoạch/đầu ra khác.</div>
+<div class="actions"><button id="saveFcr">Lưu kết quả FCR</button><button class="secondary" id="resetFcr">Đặt lại</button></div>
+</div>
+</section>
+
+<section id="logs" class="panel">
+<div class="card">
+<div class="top" style="margin-bottom:10px"><div><h2>Nhật ký ao nuôi</h2><p class="hint" style="margin:3px 0 0">Lưu trên thiết bị hiện tại.</p></div><button class="secondary" id="export">Xuất CSV</button></div>
+<div class="stats"><div class="stat"><b id="recordCount">0</b><span>Bản ghi</span></div><div class="stat"><b id="feedSum">0 kg</b><span>Tổng thức ăn đã ghi</span></div></div>
+<div id="logList"><div class="empty">Chưa có dữ liệu.</div></div>
+<button class="danger" id="deleteAll" style="width:100%;margin-top:8px">Xóa toàn bộ nhật ký</button>
+</div>
+</section>
+<footer>AquaFeed 2.0 · Công cụ hỗ trợ ghi chép và tính toán, không thay thế quy trình kỹ thuật tại cơ sở.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id), n=id=>Number($(id).value);
+const dateNow=()=>{let d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
+$('rationDate').value=dateNow();
+const fmt=(x,d=2)=>Number(x).toLocaleString('vi-VN',{minimumFractionDigits:d,maximumFractionDigits:d});
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t===b));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===b.dataset.tab));}));
+function rationCalc(){
+ let count=n('fishCount'),w=n('avgWeight'),s=n('survival'),r=$( 'feedRate').value===''?NaN:n('feedRate'),m=n('feedings');
+ if(![count,w,s,m].every(Number.isFinite)||count<0||w<0||s<0||s>100||m<1||m>10){$('biomass').textContent='Kiểm tra dữ liệu';$('daily').textContent='—';$('perMeal').textContent='—';return null}
+ let bio=count*s/100*w/1000, daily=Number.isFinite(r)&&r>=0&&r<=100?bio*r/100:null;
+ $('biomass').textContent=fmt(bio)+' kg';$('daily').textContent=daily===null?'Nhập tỷ lệ cho ăn':fmt(daily)+' kg';$('perMeal').textContent=daily===null?'—':fmt(daily/m)+' kg';$('mealText').textContent=m+' cữ/ngày';
+ return {bio,daily,perMeal:daily===null?null:daily/m,meals:m};
+}
+['fishCount','avgWeight','survival','feedRate','feedings'].forEach(id=>$(id).addEventListener('input',rationCalc));rationCalc();
+function logs(){try{return JSON.parse(localStorage.getItem('aquafeed_v2_logs')||'[]')}catch(e){return []}}
+function saveLogs(a){localStorage.setItem('aquafeed_v2_logs',JSON.stringify(a));render()}
+function add(x){let a=logs();a.unshift({...x,id:Date.now()+Math.random()});saveLogs(a)}
+$('saveRation').onclick=()=>{let c=rationCalc();if(!c||c.daily===null){alert('Hãy nhập tỷ lệ cho ăn hợp lệ trước khi lưu.');return}add({type:'Khẩu phần dự tính',date:$('rationDate').value,pond:$('pond').value.trim()||'Chưa đặt tên',biomass:c.bio,feed:c.daily,detail:`${fmt(c.meals,0)} cữ/ngày · ${$('feedRate').value}%`});alert('Đã lưu khẩu phần dự tính.')};
+$('saveMeal').onclick=()=>{let v=n('actualFeed');if(!Number.isFinite(v)||v<0||$('actualFeed').value===''){alert('Nhập lượng thức ăn thực tế hợp lệ.');return}add({type:'Cữ ăn thực tế',date:dateNow(),pond:$('pond').value.trim()||'Chưa đặt tên',feed:v,detail:$('mealName').value});$('actualFeed').value='';alert('Đã lưu cữ ăn.')};
+$('clearRation').onclick=()=>{['pond','feedRate','actualFeed'].forEach(id=>$(id).value='');$('fishCount').value=100000;$('avgWeight').value=100;$('survival').value=90;$('feedings').value=2;rationCalc()};
+function fcrCalc(){
+ let feed=n('totalFeed'),start=n('initialBio'),end=n('finalBio'),harvest=n('harvestBio')||0,mort=n('mortalityBio')||0;
+ if(![feed,start,end,harvest,mort].every(Number.isFinite)||feed<0||start<0||end<0||harvest<0||mort<0){$('fcrValue').textContent='Kiểm tra dữ liệu';return null}
+ let gain=end+harvest+mort-start;
+ $('gainValue').textContent=fmt(gain)+' kg';
+ if(gain<=0||feed<=0){$('fcrValue').textContent='—';$('ratioValue').textContent='Cần tăng sinh khối và thức ăn > 0';return null}
+ let f=feed/gain;$('fcrValue').textContent=fmt(f,3);$('ratioValue').textContent=fmt(feed)+' / '+fmt(gain);return {f,gain,feed};
+}
+['totalFeed','initialBio','finalBio','harvestBio','mortalityBio'].forEach(id=>$(id).addEventListener('input',fcrCalc));
+$('saveFcr').onclick=()=>{let c=fcrCalc();if(!c){alert('Kiểm tra dữ liệu. Tăng sinh khối quy đổi và thức ăn phải lớn hơn 0.');return}add({type:'FCR chu kỳ',date:dateNow(),pond:$('fcrPond').value.trim()||'Chưa đặt tên',feed:c.feed,gain:c.gain,fcr:c.f,detail:$('period').value.trim()});alert('Đã lưu kết quả FCR.')};
+$('resetFcr').onclick=()=>{['fcrPond','totalFeed','initialBio','finalBio','harvestBio','mortalityBio','period'].forEach(id=>$(id).value='');$('harvestBio').value=0;$('mortalityBio').value=0;fcrCalc()};
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){let a=logs();$('recordCount').textContent=a.length;$('feedSum').textContent=fmt(a.reduce((v,x)=>v+(Number(x.feed)||0),0))+' kg';$('logList').innerHTML=a.length?a.map(x=>`<div class="entry"><div class="entryhead"><b>${esc(x.type)} · ${esc(x.pond)}</b><button class="secondary" data-remove="${x.id}" style="padding:6px 9px;font-size:11px">Xóa</button></div><p>${esc(x.date)} · ${x.type==='FCR chu kỳ'?'FCR '+fmt(x.fcr,3)+' · Tăng sinh khối '+fmt(x.gain)+' kg · '+esc(x.detail):x.type==='Cữ ăn thực tế'?'Cữ '+esc(x.detail)+' · '+fmt(x.feed)+' kg':'Sinh khối '+fmt(x.biomass)+' kg · Dự tính '+fmt(x.feed)+' kg/ngày · '+esc(x.detail)}</p></div>`).join(''):'<div class="empty">Chưa có dữ liệu. Hãy lưu bản ghi đầu tiên.</div>';$('logList').querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>saveLogs(logs().filter(x=>String(x.id)!==b.dataset.remove)))}
+$('deleteAll').onclick=()=>{if(confirm('Xóa toàn bộ nhật ký trên thiết bị này?'))saveLogs([])};
+$('export').onclick=()=>{let a=logs();if(!a.length){alert('Chưa có dữ liệu để xuất.');return}let rows=[['Loai','Ngay','Ao','Sinh_khoi_kg','Thuc_an_kg','Tang_sinh_khoi_kg','FCR','Ghi_chu'],...a.map(x=>[x.type,x.date,x.pond||'',x.biomass??'',x.feed??'',x.gain??'',x.fcr??'',x.detail||''])];let csv='\uFEFF'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');let u=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),link=document.createElement('a');link.href=u;link.download='aquafeed-ca-tra-nhat-ky.csv';link.click();URL.revokeObjectURL(u)};
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+render();
+</script></body></html>

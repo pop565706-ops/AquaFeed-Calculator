@@ -1,0 +1,25 @@
+{
+  "name": "AquaFeed Calculator Cá Tra",
+  "short_name": "AquaFeed",
+  "description": "Quản lý khẩu phần và FCR cá tra.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f2f7f6",
+  "theme_color": "#075e59",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
